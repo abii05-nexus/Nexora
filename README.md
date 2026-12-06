@@ -16,7 +16,7 @@ uvicorn app.main:app --port 8000  # API docs: http://localhost:8000/docs
 # 2. Frontend (Node 20+), in a second terminal
 cd frontend
 npm install
-VITE_BACKEND=server npm run dev   # http://localhost:5173  (proxies /api to :8000)
+VITE_BACKEND=server VITE_API_URL=http://localhost:8000 npm run dev   # http://localhost:5173
 ```
 
 Tests:
@@ -29,7 +29,7 @@ cd frontend && npx tsx e2e/parity.test.ts  # in-browser model matches scikit-lea
 
 ## Browser-only build (no server needed)
 
-`npm run build` in `frontend/` produces a static site in `frontend/dist/` that runs the same trained model inside the browser (exported by `python -m app.ml.export_web`; parity with scikit-learn is tested). It can be hosted anywhere or opened from a shared link. To use the Python API instead, start the frontend with `VITE_BACKEND=server npm run dev`.
+`npm run build` in `frontend/` produces a static site in `frontend/dist/` that runs the same trained model inside the browser (exported by `python -m app.ml.export_web`; parity with scikit-learn is tested). It can be hosted anywhere or opened from a shared link. To use the Python API instead, build with `VITE_BACKEND=server`; `VITE_API_URL` selects its base URL and defaults to `https://nexora-y5b0.onrender.com`.
 
 ## Architecture
 

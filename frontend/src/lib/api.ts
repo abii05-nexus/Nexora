@@ -88,12 +88,14 @@ function messageFrom(detail: unknown, status: number): string {
   return `Request failed (${status})`
 }
 
+const API_BASE = (import.meta.env.VITE_API_URL ?? 'https://nexora-y5b0.onrender.com').replace(/\/+$/, '')
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let res: Response
   try {
-    res = await fetch(`/api${path}`, init)
+    res = await fetch(`${API_BASE}/api${path}`, init)
   } catch {
-    throw new ApiError(0, 'Cannot reach the Nexora API. Is the backend running on port 8000?', null)
+    throw new ApiError(0, `Cannot reach the Nexora API at ${API_BASE}.`, null)
   }
   const body = await res.json().catch(() => null)
   if (!res.ok) throw new ApiError(res.status, messageFrom(body?.detail, res.status), body?.detail)
@@ -156,7 +158,7 @@ export const STANDALONE = import.meta.env.VITE_BACKEND !== 'server'
 export const api: typeof serverApi = STANDALONE ? (localApi as unknown as typeof serverApi) : serverApi
 
 const exportUrl = (report: ReportName, fmt: 'csv' | 'pdf', uploadId?: number) =>
-  `/api/export/${report}.${fmt}${uploadId ? `?upload_id=${uploadId}` : ''}`
+  `${API_BASE}/api/export/${report}.${fmt}${uploadId ? `?upload_id=${uploadId}` : ''}`
 
 /** Save a generated file. Inside a hosted Claude link the page uses the platform's `downloads`
  *  capability (the viewer confirms); elsewhere a normal browser download. */
