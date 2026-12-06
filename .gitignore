@@ -1,0 +1,10 @@
+node_modules/
+dist/
+__pycache__/
+.pytest_cache/
+*.db
+backend/uploads/*
+!backend/uploads/.gitkeep
+screenshots/
+*.zip
+.DS_Store

@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Theme tokens. Values switch with the .dark class on <html>. */
+:root {
+  --ink: #232a3d;
+  --muted: #5f6880;
+  --faint: #8a92a6;
+  --line: #e3e8f2;
+  --strong: #c9d1e0;
+  --canvas: #eef3fb;
+  --surface: #ffffff;
+  --subtle: #f4f7fc;
+  --subtle-2: #e9eef7;
+  --b50: #eef0ff;
+  --b100: #e0e3ff;
+  --b200: #c6cbfd;
+  --b700: #4338ca;
+  --glass: rgb(255 255 255 / 0.42);
+  --glass-strong: rgb(255 255 255 / 0.95);
+  --glass-border: rgb(255 255 255 / 0.65);
+  --glass-hi: rgb(255 255 255 / 0.85);
+  --glass-lo: rgb(255 255 255 / 0.25);
+  --glass-sheen: linear-gradient(135deg, rgb(255 255 255 / 0.45), rgb(255 255 255 / 0.08) 45%, rgb(255 255 255 / 0.18));
+  --shadow: 0 1px 2px rgba(30, 60, 120, 0.05), 0 10px 30px -12px rgba(30, 80, 160, 0.18);
+  --bg-image: url("/bg-light.webp");
+  --bg-overlay: linear-gradient(180deg, rgb(244 248 255 / 0.55), rgb(236 243 255 / 0.35));
+  --chart-grid: #e8edf6;
+  color-scheme: light;
+}
+
+.dark {
+  --ink: #e7e9f2;
+  --muted: #a0a7ba;
+  --faint: #6f7689;
+  --line: rgb(255 255 255 / 0.08);
+  --strong: rgb(255 255 255 / 0.18);
+  --canvas: #08090c;
+  --surface: #14161d;
+  --subtle: rgb(255 255 255 / 0.04);
+  --subtle-2: rgb(255 255 255 / 0.07);
+  --b50: rgb(124 115 255 / 0.14);
+  --b100: rgb(124 115 255 / 0.24);
+  --b200: rgb(124 115 255 / 0.4);
+  --b700: #b4b0ff;
+  --glass: rgb(70 72 80 / 0.38);
+  --glass-strong: rgb(30 32 40 / 0.97);
+  --glass-border: rgb(255 255 255 / 0.16);
+  --glass-hi: rgb(255 255 255 / 0.28);
+  --glass-lo: rgb(255 255 255 / 0.06);
+  --glass-sheen: linear-gradient(135deg, rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.02) 45%, rgb(255 255 255 / 0.06));
+  --shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 16px 40px -16px rgb(0 0 0 / 0.7);
+  --bg-image: url("/bg-dark.webp");
+  --bg-overlay: linear-gradient(180deg, rgb(6 7 10 / 0.35), rgb(6 7 10 / 0.55));
+  --chart-grid: rgb(255 255 255 / 0.06);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-strong: var(--strong);
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-subtle: var(--subtle);
+  --color-subtle-2: var(--subtle-2);
+  --color-brand-50: var(--b50);
+  --color-brand-100: var(--b100);
+  --color-brand-200: var(--b200);
+  --color-brand-500: #6366f1;
+  --color-brand-600: #5b4ff0;
+  --color-brand-700: var(--b700);
+  --color-buy: #10b37b;
+  --color-nobuy: #94a3b8;
+  --color-fp: #e0793a;
+  --color-fn: #d14d72;
+}
+
+html, body, #root { height: 100%; }
+body {
+  @apply text-ink font-sans antialiased;
+  background-color: var(--canvas);
+  font-feature-settings: "cv11", "ss01";
+  transition: background-color 300ms ease, color 300ms ease;
+}
+/* Full-screen background art, fixed behind the app. */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1;
+  background: var(--bg-overlay), var(--bg-image) center / cover no-repeat;
+}
+h1, h2, h3 { @apply font-display; }
+
+@layer components {
+  /* Glass card: lets the background art show through, stays readable. */
+  /* Liquid glass (macOS style): translucent tint, heavy blur, bright rim, soft sheen. */
+  .card {
+    @apply rounded-3xl border;
+    background: var(--glass-sheen), var(--glass);
+    border-color: var(--glass-border);
+    box-shadow: inset 0 1px 0 var(--glass-hi), inset 0 -1px 0 var(--glass-lo), 0 10px 40px -12px rgb(0 0 0 / 0.28);
+    backdrop-filter: blur(32px) saturate(180%);
+    -webkit-backdrop-filter: blur(32px) saturate(180%);
+  }
+  .glass-strong {
+    background: var(--glass-sheen), var(--glass-strong);
+    backdrop-filter: blur(40px) saturate(180%);
+    -webkit-backdrop-filter: blur(40px) saturate(180%);
+  }
+  /* Pill-shaped glass chip, like the category tabs in the macOS app launcher. */
+  .glass-pill {
+    @apply rounded-full border;
+    background: var(--glass-lo);
+    border-color: var(--glass-border);
+    box-shadow: inset 0 1px 0 var(--glass-hi);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+  }
+  .input { @apply w-full rounded-xl border border-line bg-surface/50 backdrop-blur-md px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-faint focus:border-brand-500 focus:ring-4 focus:ring-brand-100; }
+  .input-error { @apply border-rose-300 focus:border-rose-400 focus:ring-rose-100; }
+  .label { @apply text-[13px] font-medium text-ink; }
+  .hint { @apply text-xs text-muted; }
+}
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* ---- Dark-mode adjustments for tinted status colours (badges, notes) ---- */
+.dark .bg-emerald-50, .dark [class*="bg-emerald-50/"] { background-color: rgb(16 185 129 / 0.13) !important; }
+.dark .bg-rose-50, .dark [class*="bg-rose-50/"] { background-color: rgb(244 63 94 / 0.13) !important; }
+.dark .bg-orange-50, .dark [class*="bg-orange-50/"] { background-color: rgb(249 115 22 / 0.13) !important; }
+.dark .bg-amber-50, .dark [class*="bg-amber-50/"] { background-color: rgb(245 158 11 / 0.12) !important; }
+.dark [class*="text-emerald-6"], .dark [class*="text-emerald-7"], .dark [class*="text-emerald-8"] { color: #6ee7b7 !important; }
+.dark [class*="text-rose-6"], .dark [class*="text-rose-7"], .dark [class*="text-rose-8"] { color: #fda4af !important; }
+.dark [class*="text-orange-7"], .dark [class*="text-orange-8"], .dark [class*="text-orange-9"] { color: #fdba74 !important; }
+.dark [class*="text-amber-8"], .dark [class*="text-amber-9"] { color: #fcd34d !important; }
+.dark [class*="border-rose-2"], .dark [class*="border-orange-2"], .dark [class*="border-amber-2"] { border-color: rgb(255 255 255 / 0.1) !important; }
+.dark [class*="ring-emerald-6"], .dark [class*="ring-rose-6"], .dark [class*="ring-orange-6"], .dark [class*="ring-amber-6"] { --tw-ring-color: rgb(255 255 255 / 0.08) !important; }
+
+/* ---- Recharts follows the theme ---- */
+.recharts-cartesian-grid line { stroke: var(--chart-grid); }
+.recharts-cartesian-axis-tick-value tspan { fill: var(--muted); }
+.recharts-default-tooltip { background: var(--glass-strong) !important; border-color: var(--line) !important; border-radius: 12px; backdrop-filter: blur(12px); color: var(--ink); }
+.recharts-tooltip-item, .recharts-tooltip-label { color: var(--ink) !important; }
+.recharts-legend-item-text { color: var(--muted) !important; }
+.dark .recharts-pie-sector path[fill="#cbd5e1"] { fill: #3a3f50; }
+.dark .recharts-bar-rectangle path[fill="#c6cbfd"] { fill: #4b45a8; }
+
+@keyframes page-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.page-in { animation: page-in 220ms cubic-bezier(0.23, 1, 0.32, 1); }
+@keyframes shimmer { 100% { transform: translateX(100%); } }
+.skeleton { @apply relative overflow-hidden rounded-lg bg-subtle-2; }
+.skeleton::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.18), transparent); animation: shimmer 1.4s infinite; }
+@media (prefers-reduced-motion: reduce) { .page-in, .skeleton::after { animation: none; } body { transition: none; } }
+
+/* Login showcase cards: liquid glass over the dark artwork. */
+.login-glass {
+  background: linear-gradient(135deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.04));
+  border: 1px solid rgb(255 255 255 / 0.18);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), 0 20px 50px -20px rgb(0 0 0 / 0.6);
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+}
+
+/* Light login backdrop: soft sky gradient. */
+.login-bg { background: radial-gradient(1200px 700px at 85% 10%, #ffffff 0%, transparent 60%), linear-gradient(160deg, #eef4ff 0%, #e3edff 45%, #f6f9ff 100%); }
+
+/* ---- Premium details ---- */
+::selection { background: rgb(99 102 241 / 0.25); }
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+/* Slim, translucent scrollbars that suit the glass panels. */
+* { scrollbar-width: thin; scrollbar-color: rgb(120 120 140 / 0.35) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: rgb(120 120 140 / 0.35); border-radius: 999px; border: 3px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background-color: rgb(120 120 140 / 0.55); }
+/* Cards that respond to the pointer: a small lift and a brand-tinted glow. */
+.lift { transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 200ms ease; }
+@media (hover: hover) {
+  .lift:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 var(--glass-hi), 0 18px 40px -18px rgb(79 70 229 / 0.45); }
+}
+/* Visible keyboard focus everywhere, in the brand colour. */
+:focus-visible { outline: 2px solid rgb(99 102 241 / 0.8); outline-offset: 2px; border-radius: 8px; }
+@media (prefers-reduced-motion: reduce) { .lift, .lift:hover { transition: none; transform: none; } }

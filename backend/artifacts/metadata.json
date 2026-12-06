@@ -1,0 +1,138 @@
+{
+  "model_name": "Random Forest",
+  "trained_at": "2026-12-05T13:50:21.680416+00:00",
+  "random_seed": 42,
+  "dataset": "UCI Online Shoppers Purchasing Intention (Sakar et al., 2018), 12,330 sessions",
+  "features": [
+    "product_pages",
+    "product_time_sec",
+    "visitor_type"
+  ],
+  "excluded_features": {
+    "PageValues": "Leakage risk: Google Analytics 'Page Value' is computed from completed e-commerce transactions, so a session that buys gives its pages value. It partly encodes the outcome.",
+    "Revenue": "This is the target (purchase outcome) itself.",
+    "ExitRates / BounceRates": "Page-level aggregates computed by Google Analytics over all visits, including future ones; not reliably known for a live session. Outside the small input set.",
+    "Administrative / Informational (+ durations)": "Available at session end, but outside the small input set chosen for this app (product engagement + visitor type).",
+    "Month / SpecialDay / Weekend / OS / Browser / Region / TrafficType": "Context fields kept for dashboard analysis only; not model inputs to keep the model small and explainable."
+  },
+  "scoring_point": "End of the browsing session, before the purchase outcome is recorded.",
+  "split": {
+    "train": 7398,
+    "validation": 2466,
+    "test": 2466,
+    "method": "Stratified 60/20/20 split on the purchase label, seed 42"
+  },
+  "class_balance": {
+    "train_purchase_rate": 0.15477155988104893,
+    "test_purchase_rate": 0.1549067315490673
+  },
+  "imbalance_handling": "class_weight='balanced' on all candidate models; probabilities then calibrated (Platt/sigmoid) on the validation split",
+  "calibration": {
+    "method": "sigmoid",
+    "fitted_on": "validation",
+    "test_mean_probability": 0.15441826094420244,
+    "test_purchase_rate": 0.1549067315490673,
+    "reliability": [
+      {
+        "bin": "0%-10%",
+        "sessions": 824,
+        "mean_predicted": 0.05262413967127994,
+        "observed_rate": 0.043689320388349516
+      },
+      {
+        "bin": "10%-20%",
+        "sessions": 932,
+        "mean_predicted": 0.16322254861241944,
+        "observed_rate": 0.1630901287553648
+      },
+      {
+        "bin": "20%-30%",
+        "sessions": 506,
+        "mean_predicted": 0.22968369805384056,
+        "observed_rate": 0.22727272727272727
+      },
+      {
+        "bin": "30%-40%",
+        "sessions": 200,
+        "mean_predicted": 0.33719378629183827,
+        "observed_rate": 0.385
+      },
+      {
+        "bin": "40%-50%",
+        "sessions": 4,
+        "mean_predicted": 0.4127541547206606,
+        "observed_rate": 0.5
+      }
+    ]
+  },
+  "default_threshold": 0.2060240197877477,
+  "threshold_method": "Threshold that maximises F1 for purchases on the validation split",
+  "model_comparison": [
+    {
+      "model": "Logistic Regression",
+      "val_average_precision": 0.2785425579579184,
+      "val_roc_auc": 0.6905379633301234,
+      "val_best_f1_threshold": 0.5110384073359655,
+      "val_threshold": 0.5110384073359655,
+      "val_precision": 0.23958333333333334,
+      "val_recall": 0.6640419947506562,
+      "val_f1": 0.3521224773834377,
+      "val_accuracy": 0.6224655312246553
+    },
+    {
+      "model": "Decision Tree",
+      "val_average_precision": 0.26178501439473817,
+      "val_roc_auc": 0.6850141933697136,
+      "val_best_f1_threshold": 0.6094244919838205,
+      "val_threshold": 0.6094244919838205,
+      "val_precision": 0.2766990291262136,
+      "val_recall": 0.44881889763779526,
+      "val_f1": 0.34234234234234234,
+      "val_accuracy": 0.7335766423357665
+    },
+    {
+      "model": "Random Forest",
+      "val_average_precision": 0.29076035594388433,
+      "val_roc_auc": 0.6908186836357685,
+      "val_best_f1_threshold": 0.5796200203407105,
+      "val_threshold": 0.5796200203407105,
+      "val_precision": 0.28846153846153844,
+      "val_recall": 0.47244094488188976,
+      "val_f1": 0.3582089552238806,
+      "val_accuracy": 0.7384428223844283
+    }
+  ],
+  "selection_metric": "Validation average precision (area under precision-recall curve)",
+  "test_metrics": {
+    "threshold": 0.2060240197877477,
+    "precision": 0.28322784810126583,
+    "recall": 0.468586387434555,
+    "f1": 0.3530571992110454,
+    "accuracy": 0.7339821573398215,
+    "confusion_matrix": {
+      "tn": 1631,
+      "fp": 453,
+      "fn": 203,
+      "tp": 179
+    },
+    "average_precision": 0.307137051335436,
+    "roc_auc": 0.7140184250987329
+  },
+  "permutation_importance": [
+    {
+      "feature": "product_pages",
+      "importance": 0.039134219193498396,
+      "std": 0.008923676994152927
+    },
+    {
+      "feature": "product_time_sec",
+      "importance": 0.08184637042369039,
+      "std": 0.010427684150479868
+    },
+    {
+      "feature": "visitor_type",
+      "importance": 0.062033881562218715,
+      "std": 0.010425269536172255
+    }
+  ]
+}
